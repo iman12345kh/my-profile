@@ -1,59 +1,854 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  document.title = "ایمان خوانساری | وکیل دادگستری";
 
-  document.querySelectorAll(
-    'meta[property="og:title"], meta[name="twitter:title"]'
-  ).forEach(function (item) {
-    item.content = "ایمان خوانساری | وکیل دادگستری";
-  });
+<title>ایمان خوانساری | وکیل دادگستری</title>
 
-  const title = document.querySelector(".title");
+<meta name="description"
+content="ایمان خوانساری، وکیل دادگستری، قبولی وکالت در کلیه دعاوی حقوقی، کیفری، خانواده و ثبتی در اهواز">
 
-  if (title) {
-    title.textContent = "وکیل دادگستری";
-    title.style.fontWeight = "600";
+<meta property="og:title"
+content="ایمان خوانساری | وکیل دادگستری">
+
+<meta property="og:description"
+content="راه‌های ارتباطی، شماره تماس و آدرس دفتر وکالت ایمان خوانساری">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url"
+content="https://iman12345kh.github.io/my-profile/">
+
+<meta name="theme-color" content="#080F1D">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+:root{
+  --background:#080F1D;
+  --card:#111C2D;
+  --gold:#D6AE62;
+  --lightgold:#F8E3AA;
+  --silver:#BBC7D8;
+  --border:#263449;
+  --white:#FFFFFF;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  min-height:100%;
+}
+
+body{
+  min-height:100vh;
+  background:#080F1D;
+  background-image:radial-gradient(
+    ellipse at top,
+    #14243C 0%,
+    #080F1D 55%,
+    #050A13 100%
+  );
+  color:var(--white);
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  display:flex;
+  justify-content:center;
+  padding:35px 16px 50px;
+}
+
+.page{
+  width:100%;
+  max-width:460px;
+}
+
+.letterhead{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.seal{
+  width:125px;
+  height:125px;
+  margin:0 auto 20px;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(
+    135deg,
+    #936724,
+    #FFEAB0,
+    #D5A445,
+    #FFF0C3,
+    #946823
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 25px rgba(212,175,55,.15);
+}
+
+.seal-inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#FFFFFF;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.seal img{
+  width:91%;
+  height:91%;
+  object-fit:contain;
+  display:block;
+}
+
+.seal[hidden]{
+  display:none;
+}
+
+.gold-text{
+  color:#E6C27A;
+}
+
+@supports (-webkit-background-clip:text){
+
+  .gold-text{
+    background:linear-gradient(
+      115deg,
+      #B8873B 0%,
+      #FDE8AC 25%,
+      #D9AF5C 50%,
+      #FFF0C5 75%,
+      #B8873B 100%
+    );
+
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
   }
 
-  const footer = document.querySelector("footer");
+}
 
-  if (footer) {
-    footer.innerHTML = `
-      <span class="gold-text">ایمان خوانساری</span>
-      —
-      <span style="color:var(--slate); font-weight:600;">
-        وکیل دادگستری
+.name{
+  font-family:'Noto Naskh Arabic',Tahoma,serif;
+  font-size:36px;
+  font-weight:700;
+  line-height:1.6;
+  margin-bottom:4px;
+}
+
+.title{
+  font-family:'N
+
+این بار **کد کامل صفحه را از ابتدا** نوشتم که با `<!DOCTYPE html>` شروع می‌شود و حتی بدون اجرای جاوااسکریپت هم صفحه نمایش داده می‌شود.
+
+- طراحی سرمه‌ای و طلایی
+- عنوان وکیل دادگستری
+- آدرس جدید با کلمه کامل خیابان
+- تمام راه‌های ارتباطی قبلی
+- دریافت آرم اصلی از فایل فارسی موجود در گیت‌هابت
+- سازگار با موبایل
+
+**تمام محتوای `index.html` را پاک کن و کد زیر را از اول تا آخر جایگزین کن. فایل فارسی قبلی را حذف نکن، چون آرم از داخل آن خوانده می‌شود.**
+
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>ایمان خوانساری | وکیل دادگستری</title>
+
+<meta name="description"
+content="ایمان خوانساری، وکیل دادگستری در اهواز، قبولی وکالت در کلیه دعاوی حقوقی، کیفری، خانواده و ثبتی">
+
+<meta property="og:title"
+content="ایمان خوانساری | وکیل دادگستری">
+
+<meta property="og:description"
+content="قبولی وکالت در کلیه دعاوی حقوقی، کیفری، خانواده و ثبتی">
+
+<meta property="og:locale" content="fa_IR">
+
+<meta name="theme-color" content="#12181F">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --ink:#12181F;
+  --ink2:#1B222B;
+  --ivory:#F3EFE6;
+  --gold:#D9AF5C;
+  --silver:#A3AFBD;
+  --line:#2A323C;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  background:#12181F;
+}
+
+body{
+  background:#12181F;
+  color:#F3EFE6;
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:40px 18px 60px;
+}
+
+.page{
+  width:100%;
+  max-width:440px;
+}
+
+.letterhead{
+  text-align:center;
+  padding-bottom:28px;
+  margin-bottom:28px;
+  border-bottom:1px solid #39414B;
+}
+
+.seal{
+  width:125px;
+  height:125px;
+  margin:0 auto 20px;
+  padding:4px;
+  border-radius:50%;
+  background:linear-gradient(
+    135deg,
+    #80591D,
+    #FDF0C8,
+    #D9AF5C,
+    #A87930
+  );
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  box-shadow:0 0 25px rgba(217,175,92,.15);
+}
+
+.seal-inner{
+  width:100%;
+  height:100%;
+  background:white;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.seal img{
+  width:91%;
+  height:91%;
+  object-fit:contain;
+}
+
+#logoFallback{
+  color:#12181F;
+  font-size:48px;
+}
+
+.gold-text,
+.name,
+.platform{
+  color:#E4C07A;
+}
+
+@supports (-webkit-background-clip:text){
+
+  .gold-text,
+  .name,
+  .platform{
+    background-image:linear-gradient(
+      115deg,
+      #B8873B 0%,
+      #FDF0C8 30%,
+      #D9AF5C 50%,
+      #B8873B 70%,
+      #FDF0C8 100%
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+
+}
+
+.name{
+  font-family:'Noto Naskh Arabic',Tahoma,serif;
+  font-size:33px;
+  font-weight:700;
+  line-height:1.6;
+  margin-bottom:5px;
+}
+
+.title{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  font-size:17px;
+  font-weight:600;
+  color:#A3AFBD;
+  margin-bottom:16px;
+}
+
+.title::before,
+.title::after{
+  content:"—";
+  margin:0 10px;
+  color:#B08D57;
+}
+
+.scope{
+  font-size:14px;
+  font-weight:500;
+  line-height:2;
+  margin:0 auto;
+}
+
+.hours{
+  margin-top:10px;
+  font-size:12px;
+  color:#A3AFBD;
+  line-height:2;
+}
+
+.links{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.link-row{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  width:100%;
+  padding:17px 16px;
+  background:#1B222B;
+  border:1px solid #303A46;
+  border-radius:13px;
+  text-decoration:none;
+  color:#F3EFE6;
+  transition:all .25s ease;
+}
+
+a.link-row:hover{
+  border-color:#D9AF5C;
+  background:#222C37;
+  transform:translateY(-2px);
+}
+
+.icon{
+  width:43px;
+  height:43px;
+  flex-shrink:0;
+  border-radius:50%;
+  border:1px solid #755D36;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#E2BC73;
+}
+
+.icon svg{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.label{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+
+.platform{
+  font-size:15px;
+  font-weight:600;
+}
+
+.handle{
+  font-size:13px;
+  color:#A3AFBD;
+  direction:ltr;
+  text-align:right;
+  overflow-wrap:anywhere;
+}
+
+.arrow{
+  color:#CBA45D;
+  font-size:23px;
+  flex-shrink:0;
+}
+
+.address{
+  direction:rtl;
+  text-align:right;
+  unicode-bidi:normal;
+  line-height:2.1;
+  font-size:13px;
+  color:#B6C1CD;
+}
+
+footer{
+  text-align:center;
+  margin-top:35px;
+  padding-top:22px;
+  border-top:1px solid #303A46;
+  font-size:13px;
+  color:#A3AFBD;
+}
+
+@media(max-width:380px){
+
+  body{
+    padding:30px 12px 45px;
+  }
+
+  .name{
+    font-size:29px;
+  }
+
+  .link-row{
+    padding:14px 12px;
+    gap:10px;
+  }
+
+  .platform{
+    font-size:14px;
+  }
+
+  .handle{
+    font-size:12px;
+  }
+
+  .icon{
+    width:37px;
+    height:37px;
+  }
+
+  .scope{
+    font-size:13px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- آرم مرکز وکلا -->
+
+  <header class="letterhead">
+
+    <div class="seal">
+
+      <div class="seal-inner">
+
+        <img
+          id="lawLogo"
+          alt="آرم مرکز وکلا"
+          hidden>
+
+        <span id="logoFallback">⚖</span>
+
+      </div>
+
+    </div>
+
+    <!-- نام و عنوان -->
+
+    <h1 class="name">
+      ایمان خوانساری
+    </h1>
+
+    <div class="title">
+      وکیل دادگستری
+    </div>
+
+    <div class="scope gold-text">
+      قبولی وکالت در کلیه دعاوی
+      <br>
+      حقوقی، کیفری، خانواده و ثبتی
+    </div>
+
+    <div class="hours">
+      ساعات پاسخگویی
+      <br>
+      ۱۱:۰۰ الی ۱۳:۰۰ و ۱۸:۰۰ الی ۲۱:۰۰
+    </div>
+
+  </header>
+
+  <section class="links">
+
+    <!-- اینستاگرام -->
+
+    <a class="link-row"
+       href="https://instagram.com/vakil_imankhansari"
+       target="_blank"
+       rel="noopener">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <rect x="3" y="3"
+                width="18" height="18" rx="5"/>
+
+          <circle cx="12" cy="12" r="4"/>
+
+          <circle cx="17.5" cy="6.5" r=".8"/>
+
+        </svg>
+
       </span>
-    `;
+
+      <span class="label">
+
+        <span class="platform">
+          Instagram (اینستاگرام)
+        </span>
+
+        <span class="handle">
+          @vakil_imankhansari
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- واتساپ -->
+
+    <a class="link-row"
+       href="https://wa.me/989169859808"
+       target="_blank"
+       rel="noopener">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.5-4.5A9 9 0 1 1 21 11.5Z"/>
+
+          <path d="M8 7l2 3-1 1.5c1 2 2 3 4 4L15 14l3 2c-1 3-4 3-7 1-4-2-7-7-3-10Z"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          WhatsApp (واتساپ)
+        </span>
+
+        <span class="handle">
+          +98 916 985 9808
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- تماس تلفنی -->
+
+    <a class="link-row"
+       href="tel:+989169859808">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9 21 3 15 3 7a2 2 0 0 1 1-3Z"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          Phone (شماره تماس)
+        </span>
+
+        <span class="handle">
+          0916 985 9808
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- تلگرام -->
+
+    <a class="link-row"
+       href="https://t.me/vakil_imankhansari"
+       target="_blank"
+       rel="noopener">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M22 3L2 11l7 3 2 7 3-5 5 4Z"/>
+
+          <path d="M9 14L22 3M9 14l5 2"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          Telegram (تلگرام)
+        </span>
+
+        <span class="handle">
+          @vakil_imankhansari
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- ایتا -->
+
+    <a class="link-row"
+       href="https://eitaa.com/vakil_imankhansari"
+       target="_blank"
+       rel="noopener">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M21 6.5L3 12l6.5 2m11.5-7.5L14 20l-4.5-6M21 6.5L9.5 14"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          Eitaa (ایتا)
+        </span>
+
+        <span class="handle">
+          @vakil_imankhansari
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- ایمیل -->
+
+    <a class="link-row"
+       href="mailto:vakil.imankhansari@gmail.com">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <rect x="3" y="5"
+                width="18" height="14" rx="2.5"/>
+
+          <path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          Email (ایمیل)
+        </span>
+
+        <span class="handle">
+          vakil.imankhansari@gmail.com
+        </span>
+
+      </span>
+
+      <span class="arrow">‹</span>
+
+    </a>
+
+    <!-- آدرس دفتر -->
+
+    <div class="link-row">
+
+      <span class="icon">
+
+        <svg viewBox="0 0 24 24">
+
+          <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 12 2.5a7 7 0 0 1 7 7C19 14.8 12 21 12 21Z"/>
+
+          <circle cx="12" cy="9.5" r="2.5"/>
+
+        </svg>
+
+      </span>
+
+      <span class="label">
+
+        <span class="platform">
+          Office Address (آدرس دفتر)
+        </span>
+
+        <span class="address">
+          اهواز: خیابان سلمان فارسی (نادری شرقی)،
+          نبش خیابان فرهنگ (شهید حق بین)،
+          جنب داروخانه دکتر سیاهپوش،
+          مجتمع چهار طبقه، طبقه دوم، واحد ۳
+        </span>
+
+      </span>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <span class="gold-text">
+      ایمان خوانساری
+    </span>
+
+    —
+
+    <span>
+      وکیل دادگستری
+    </span>
+
+  </footer>
+
+</main>
+
+<!-- دریافت آرم اصلی از فایل قبلی گیت‌هاب -->
+
+<script>
+
+async function loadOriginalLogo(){
+
+  const fileName =
+    "صفحه-لینک-ایمان-خوانساری_کارآموز_وکالت (2).html";
+
+  const encodedName = encodeURIComponent(fileName);
+
+  const sources = [
+
+    "./" + encodedName,
+
+    "https://raw.githubusercontent.com/iman12345kh/my-profile/main/"
+    + encodedName
+
+  ];
+
+  const logo = document.getElementById("lawLogo");
+
+  const fallback = document.getElementById("logoFallback");
+
+  for(const url of sources){
+
+    try{
+
+      const response = await fetch(url);
+
+      if(!response.ok){
+        continue;
+      }
+
+      const html = await response.text();
+
+      const match = html.match(
+        /data:image\/png;base64,[A-Za-z0-9+/=]+/
+      );
+
+      if(!match){
+        continue;
+      }
+
+      logo.src = match[0];
+
+      await logo.decode();
+
+      logo.hidden = false;
+
+      fallback.style.display = "none";
+
+      return;
+
+    }catch(error){
+
+      console.log("تلاش برای دریافت آرم",error);
+
+    }
+
   }
 
-  document.querySelectorAll(".link-row").forEach(function (row) {
+}
 
-    const platform = row.querySelector(".platform");
-    const handle = row.querySelector(".handle");
+loadOriginalLogo();
 
-    if (
-      platform &&
-      handle &&
-      platform.textContent.includes("آدرس دفتر")
-    ) {
-
-      handle.style.direction = "rtl";
-      handle.style.textAlign = "right";
-      handle.style.unicodeBidi = "normal";
-      handle.style.lineHeight = "2";
-
-      handle.innerHTML = `
-        اهواز: خیابان سلمان فارسی (نادری شرقی)،
-        نبش خیابان فرهنگ (شهید حق بین)،
-        جنب داروخانه دکتر سیاهپوش،
-        مجتمع چهار طبقه، طبقه دوم، واحد ۳
-      `;
-    }
-  });
-
-});
 </script>
+
+</body>
+</html>
