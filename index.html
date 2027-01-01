@@ -1018,7 +1018,7 @@ const latitude = "31.315947";
 
 const longitude = "48.689654";
 
-/* تشخیص سیستم عامل */
+/* تشخیص گوشی اندروید */
 
 const isAndroid = /Android/i.test(navigator.userAgent);
 
@@ -1060,21 +1060,28 @@ setAndroidMapLink(
 
 );
 
-/* مسیریاب بلد */
+/* مسیریاب بلد - نسخه اصلاح شده */
 
-setAndroidMapLink(
+if(isAndroid){
 
-  "baladMap",
+  const balad = document.getElementById("baladMap");
 
-  "balad.ir/location?latitude=" +
-  latitude +
-  "&longitude=" +
-  longitude +
-  "&zoom=17",
+  if(balad){
 
-  "com.baladmaps"
+    const fallback = encodeURIComponent(balad.href);
 
-);
+    balad.href =
+      "intent:0,0?q=" +
+      latitude + "," + longitude +
+      "#Intent;scheme=geo;" +
+      "package=com.baladmaps;" +
+      "S.browser_fallback_url=" +
+      fallback +
+      ";end";
+
+  }
+
+}
 
 /* پنجره انتخاب مسیریاب */
 
