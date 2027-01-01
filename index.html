@@ -42,7 +42,6 @@ href="https://fonts.gstatic.com" crossorigin>
   --ink-2:#1B222B;
   --ivory:#F3EFE6;
   --brass:#B08D57;
-  --brass-dim:#8A7148;
   --slate:#A3AFBD;
   --line:#2A323C;
   --gold-1:#5C4620;
@@ -198,7 +197,6 @@ body{
 }
 
 .title{
-  font-family:'Vazirmatn',Tahoma,sans-serif;
   font-size:17px;
   font-weight:600;
   color:#B5C1CF;
@@ -226,7 +224,7 @@ body{
   line-height:2;
 }
 
-/* لینک‌های ارتباطی */
+/* راه‌های ارتباطی */
 
 .links{
   display:flex;
@@ -518,7 +516,7 @@ footer{
   line-height:2;
 }
 
-/* نمایش در موبایل */
+/* تنظیمات موبایل */
 
 @media(max-width:380px){
 
@@ -889,7 +887,7 @@ footer{
 
         </span>
 
-        <!-- فقط این دکمه قابل کلیک است -->
+        <!-- دکمه مسیریابی -->
 
         <button
           type="button"
@@ -935,7 +933,7 @@ footer{
 
 </main>
 
-<!-- پنجره انتخاب برنامه مسیریابی -->
+<!-- پنجره انتخاب مسیریاب -->
 
 <dialog id="maps" aria-labelledby="mapsTitle">
 
@@ -967,7 +965,8 @@ footer{
 
     <!-- گوگل مپ -->
 
-    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=31.315947%2C48.689654">
+    <a id="googleMap"
+       href="https://www.google.com/maps/dir/?api=1&amp;destination=31.315947%2C48.689654">
 
       <span>گوگل مپ</span>
 
@@ -977,7 +976,8 @@ footer{
 
     <!-- نشان -->
 
-    <a href="https://neshan.org/maps/@31.315947,48.689654,16.0z,0.0p/routing/destination/31.315947,48.689654">
+    <a id="neshanMap"
+       href="https://neshan.org/maps/@31.315947,48.689654,16.0z,0.0p/routing/destination/31.315947,48.689654">
 
       <span>نشان</span>
 
@@ -987,7 +987,8 @@ footer{
 
     <!-- بلد -->
 
-    <a href="https://balad.ir/directions/driving?destination=48.689654%2C31.315947">
+    <a id="baladMap"
+       href="https://balad.ir/directions/driving?destination=48.689654%2C31.315947">
 
       <span>بلد</span>
 
@@ -1011,7 +1012,71 @@ footer{
 
 <script>
 
-/* باز کردن پنجره مسیریابی */
+/* مختصات دقیق دفتر وکالت */
+
+const latitude = "31.315947";
+
+const longitude = "48.689654";
+
+/* تشخیص سیستم عامل */
+
+const isAndroid = /Android/i.test(navigator.userAgent);
+
+/* تنظیم لینک مستقیم برنامه‌های اندروید */
+
+function setAndroidMapLink(id, target, packageName){
+
+  const link = document.getElementById(id);
+
+  if(!link || !isAndroid){
+    return;
+  }
+
+  const webFallback = encodeURIComponent(link.href);
+
+  link.href =
+    "intent://" +
+    target +
+    "#Intent;scheme=https;" +
+    "package=" + packageName + ";" +
+    "S.browser_fallback_url=" +
+    webFallback +
+    ";end";
+
+}
+
+/* مسیریاب نشان */
+
+setAndroidMapLink(
+
+  "neshanMap",
+
+  "nshn.ir/?lat=" +
+  latitude +
+  "&lng=" +
+  longitude,
+
+  "org.rajman.neshan.traffic.tehran.navigator"
+
+);
+
+/* مسیریاب بلد */
+
+setAndroidMapLink(
+
+  "baladMap",
+
+  "balad.ir/location?latitude=" +
+  latitude +
+  "&longitude=" +
+  longitude +
+  "&zoom=17",
+
+  "com.baladmaps"
+
+);
+
+/* پنجره انتخاب مسیریاب */
 
 const mapsDialog = document.getElementById("maps");
 
