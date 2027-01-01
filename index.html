@@ -441,10 +441,12 @@ a.link-row:active{
   margin:8px 0 22px;
 }
 
+/* دو گزینه مسیریابی */
+
 #maps nav{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:9px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
 
 #maps a{
@@ -453,21 +455,21 @@ a.link-row:active{
   align-items:center;
   justify-content:center;
   gap:5px;
-  padding:18px 3px;
+  padding:18px 5px;
   min-height:90px;
   background:#202B38;
   border:1px solid #384555;
   border-radius:12px;
   color:#F3EFE6;
   text-decoration:none;
-  font-size:14px;
+  font-size:15px;
   font-weight:500;
   transition:all .25s ease;
 }
 
 #maps small{
   color:#D8B77C;
-  font-size:11px;
+  font-size:12px;
   font-weight:400;
   direction:ltr;
 }
@@ -572,16 +574,16 @@ footer{
   }
 
   #maps nav{
-    gap:6px;
+    gap:10px;
   }
 
   #maps a{
-    font-size:13px;
+    font-size:14px;
     min-height:82px;
   }
 
   #maps small{
-    font-size:10px;
+    font-size:11px;
   }
 
 }
@@ -985,17 +987,6 @@ footer{
 
     </a>
 
-    <!-- بلد -->
-
-    <a id="baladMap"
-       href="https://balad.ir/directions/driving?destination=48.689654%2C31.315947">
-
-      <span>بلد</span>
-
-      <small>Balad</small>
-
-    </a>
-
   </nav>
 
   <form method="dialog">
@@ -1015,79 +1006,133 @@ footer{
 /* مختصات دقیق دفتر وکالت */
 
 const latitude = "31.315947";
-
 const longitude = "48.689654";
 
-/* تشخیص گوشی اندروید */
+const point = latitude + "," + longitude;
 
-const isAndroid = /Android/i.test(navigator.userAgent);
+/* تشخیص سیستم عامل گوشی */
 
-/* تنظیم لینک مستقیم برنامه‌های اندروید */
+const userAgent = navigator.userAgent;
 
-function setAndroidMapLink(id, target, packageName){
+const isAndroid = /Android/i.test(userAgent);
 
-  const link = document.getElementById(id);
+const isIOS =
+  /iPhone|iPad|iPod/i.test(userAgent) ||
+  (
+    navigator.platform === "MacIntel" &&
+    navigator.maxTouchPoints > 1
+  );
 
-  if(!link || !isAndroid){
-    return;
-  }
+/* دریافت دکمه‌های مسیریابی */
 
-  const webFallback = encodeURIComponent(link.href);
+const googleMap =
+  document.getElementById("googleMap");
 
-  link.href =
-    "intent://" +
-    target +
-    "#Intent;scheme=https;" +
-    "package=" + packageName + ";" +
-    "S.browser_fallback_url=" +
-    webFallback +
-    ";end";
+const neshanMap =
+  document.getElementById("neshanMap");
+
+/* آدرس نسخه وب */
+
+const googleWeb = googleMap.href;
+
+const neshanWeb = neshanMap.href;
+
+/* ساخت لینک مخصوص اندروید */
+
+function createAndroidIntent(
+  data,
+  scheme,
+  packageName,
+  fallback
+){
+
+  return (
+    "intent:" +
+    data +
+    "#Intent;scheme=" +
+    scheme +
+    ";package=" +
+    packageName +
+    ";S.browser_fallback_url=" +
+    encodeURIComponent(fallback) +
+    ";end"
+  );
 
 }
 
-/* مسیریاب نشان */
-
-setAndroidMapLink(
-
-  "neshanMap",
-
-  "nshn.ir/?lat=" +
-  latitude +
-  "&lng=" +
-  longitude,
-
-  "org.rajman.neshan.traffic.tehran.navigator"
-
-);
-
-/* مسیریاب بلد - نسخه اصلاح شده */
+/* تنظیم مسیریاب برای اندروید */
 
 if(isAndroid){
 
-  const balad = document.getElementById("baladMap");
+  // گوگل مپ
 
-  if(balad){
+  googleMap.href = createAndroidIntent(
 
-    const fallback = encodeURIComponent(balad.href);
+    "q=" + point + "&mode=d",
 
-    balad.href =
-      "intent:0,0?q=" +
-      latitude + "," + longitude +
-      "#Intent;scheme=geo;" +
-      "package=com.baladmaps;" +
-      "S.browser_fallback_url=" +
-      fallback +
-      ";end";
+    "google.navigation",
 
-  }
+    "com.google.android.apps.maps",
+
+    googleWeb
+
+  );
+
+  // نشان
+
+  neshanMap.href = createAndroidIntent(
+
+    "//nshn.ir/?lat=" +
+    latitude +
+    "&lng=" +
+    longitude,
+
+    "https",
+
+    "org.rajman.neshan.traffic.tehran.navigator",
+
+    neshanWeb
+
+  );
 
 }
 
-/* پنجره انتخاب مسیریاب */
+/* تنظیم مسیریاب برای آیفون */
 
-const mapsDialog = document.getElementById("maps");
+else if(isIOS){
 
-const openMaps = document.getElementById("openMaps");
+  // اپلیکیشن گوگل مپ آیفون
+
+  googleMap.href =
+    "comgooglemaps://?daddr=" +
+    point +
+    "&directionsmode=driving";
+
+  // اپلیکیشن نشان آیفون
+
+  neshanMap.href =
+    "neshan://?destination=" +
+    point;
+
+}
+
+/* کامپیوتر و سایر دستگاه‌ها */
+
+else{
+
+  googleMap.href = googleWeb;
+
+  neshanMap.href = neshanWeb;
+
+}
+
+/* باز کردن پنجره انتخاب مسیریاب */
+
+const mapsDialog =
+  document.getElementById("maps");
+
+const openMaps =
+  document.getElementById("openMaps");
 
 openMaps.addEventListener("click", function(){
 
